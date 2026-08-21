@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qari Osama Alwajidi | Online Quran & Islamic Studies</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- FontAwesome Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root {
+    --gold: #dfb758;
+    --gold-bright: #f9e295;
+    --gold-dark: #a8842e;
+    --gold-glow: rgba(223, 183, 88, 0.25);
+    
+    --bg-dark: #070d0b;
+    --bg-dark-emerald: #0c1613;
+    --bg-card: rgba(18, 28, 25, 0.7);
+    --bg-card-hover: rgba(26, 40, 36, 0.9);
+    
+    --border-subtle: rgba(223, 183, 88, 0.18);
+    --border-gold: rgba(223, 183, 88, 0.45);
+    
+    --text-primary: #f8faf9;
+    --text-secondary: #a9b7b2;
+    --text-muted: #6f807a;
+    
+    --success: #10b981;
+    --danger: #ef4444;
+    
+    --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 10% 10%, rgba(223, 183, 88, 0.05) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  [dir="rtl"] body {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .arabic-text {
+    font-family: 'Amiri', serif;
+  }
+
+  /* Typography Enhancements */
+  h1, h2, h3, .brand-font {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.5px;
+  }
+  
+  [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .brand-font {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Top Navigation */
+  .topbar {
+    background: rgba(7, 13, 11, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    text-decoration: none;
+  }
+
+  .logo-badge {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-size: 1.1rem;
+    box-shadow: 0 0 15px var(--gold-glow);
+  }
+
+  .nav {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+    padding: 4px 0;
+  }
+
+  .nav a:hover {
+    color: var(--gold-bright);
+  }
+
+  .nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+    border-radius: 2px;
+  }
+
+  .nav a:hover::after {
+    width: 100%;
+  }
+
+  .btn-group-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .lang-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #0c1613;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 15px rgba(223, 183, 88, 0.2);
+    transition: var(--transition);
+  }
+
+  .lang-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(223, 183, 88, 0.35);
+  }
+
+  .admin-btn {
+    background: rgba(223, 183, 88, 0.1);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-gold);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+  }
+
+  .admin-btn:hover {
+    background: var(--gold);
+    color: #000;
+  }
+
+  /* Hero Section */
+  .hero {
+    min-height: 92vh;
+    background: 
+      linear-gradient(180deg, rgba(7, 13, 11, 0.75) 0%, rgba(7, 13, 11, 0.95) 100%),
+      url('https://images.unsplash.com/photo-1584286595398-a59f2e26a53f?w=1600') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--bg-dark), transparent);
+  }
+
+  .hero-content {
+    max-width: 860px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .notice-badge {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    padding: 6px 18px;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    backdrop-filter: blur(5px);
+  }
+
+  .hero h2 {
+    font-size: 2.2rem;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffffff 40%, var(--gold-bright) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 35px;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .cta-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #09110e;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(223, 183, 88, 0.25);
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(223, 183, 88, 0.4);
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  }
+
+  .cta-btn.outline {
+    background: rgba(223, 183, 88, 0.08);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-gold);
+    box-shadow: none;
+  }
+
+  .cta-btn.outline:hover {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  .whatsapp-link {
+    background: #25d366;
+    color: #03210e;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25);
+  }
+
+  .whatsapp-link:hover {
+    transform: translateY(-3px);
+    background: #20ba5a;
+    box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+  }
+
+  /* Global Section Styles */
+  section {
+    padding: 100px 24px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    color: var(--text-primary);
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-title span {
+    color: var(--gold);
+  }
+
+  .title-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .title-divider .line {
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .title-divider i {
+    color: var(--gold);
+    font-size: 0.9rem;
+  }
+
+  .section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    margin-top: 12px;
+  }
+
+  /* About Section */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-img-wrapper {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .about-img-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    transform: rotate(-3deg);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .about-img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+    position: relative;
+    z-index: 2;
+    filter: brightness(0.9) contrast(1.1);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  }
+
+  .about-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 35px;
+  }
+
+  .about-list {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+
+  .about-list li {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(223, 183, 88, 0.1);
+    padding: 14px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.05rem;
+    transition: var(--transition);
+  }
+
+  .about-list li:hover {
+    background: rgba(223, 183, 88, 0.06);
+    border-color: var(--border-gold);
+    transform: translateX(6px);
+  }
+
+  [dir="rtl"] .about-list li:hover {
+    transform: translateX(-6px);
+  }
+
+  .about-list li i {
+    color: var(--gold);
+    font-size: 1.2rem;
+    width: 26px;
+    text-align: center;
+  }
+
+  /* Courses */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+  }
+
+  .course-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: 35px 25px;
+    border-radius: 18px;
+    border: 1px solid var(--border-subtle);
+    transition: var(--transition);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: var(--transition);
+  }
+
+  .course-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--border-gold);
+    background: var(--bg-card-hover);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px var(--gold-glow);
+  }
+
+  .course-card:hover::before {
+    opacity: 1;
+  }
+
+  .course-icon-box {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(223, 183, 88, 0.1);
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: var(--gold-bright);
+    transition: var(--transition);
+  }
+
+  .course-card:hover .course-icon-box {
+    transform: scale(1.1);
+    background: var(--gold);
+    color: #000;
+  }
+
+  .course-card h3 {
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  .course-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  /* Method Section */
+  .method-box {
+    background: linear-gradient(145deg, rgba(12, 22, 19, 0.85), rgba(7, 13, 11, 0.95));
+    padding: 50px 40px;
+    border-radius: 24px;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: center;
+    position: relative;
+    backdrop-filter: blur(10px);
+  }
+
+  .method-box h3 {
+    color: var(--gold);
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  .method-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin-top: 35px;
+  }
+
+  .feature {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(223, 183, 88, 0.12);
+    border-radius: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    transition: var(--transition);
+  }
+
+  [dir="rtl"] .feature {
+    text-align: right;
+  }
+
+  .feature:hover {
+    background: rgba(223, 183, 88, 0.08);
+    border-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .feature i {
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  /* Interactive Quiz */
+  .quiz-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid var(--border-gold);
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+
+  .quiz-progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    transition: width 0.4s ease;
+  }
+
+  .quiz-question {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: var(--gold-bright);
+    min-height: 65px;
+  }
+
+  .quiz-options {
+    display: grid;
+    gap: 16px;
+  }
+
+  .quiz-option {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    border: 1px solid rgba(223, 183, 88, 0.15);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .quiz-option:hover {
+    background: rgba(223, 183, 88, 0.08);
+    border-color: var(--gold);
+    transform: translateX(4px);
+  }
+
+  .quiz-option.correct {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: var(--success);
+    color: #a7f3d0;
+  }
+
+  .quiz-option.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: var(--danger);
+    color: #fecaca;
+  }
+
+  .quiz-option .letter {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(223, 183, 88, 0.15);
+    color: var(--gold-bright);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+
+  .quiz-option:hover .letter {
+    background: var(--gold);
+    color: #000;
+  }
+
+  .quiz-controls {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .quiz-score {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  /* Lessons Grid */
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+  }
+
+  .lesson-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--gold);
+    transition: var(--transition);
+  }
+
+  [dir="rtl"] .lesson-card {
+    border-left: 1px solid var(--border-subtle);
+    border-right: 4px solid var(--gold);
+  }
+
+  .lesson-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-gold);
+    background: var(--bg-card-hover);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .lesson-card .tag {
+    display: inline-block;
+    background: rgba(223, 183, 88, 0.15);
+    color: var(--gold-bright);
+    border: 1px solid var(--border-gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .lesson-card h4 {
+    color: #fff;
+    margin-bottom: 10px;
+    font-size: 1.25rem;
+  }
+
+  .lesson-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  /* Form Container */
+  .form-container {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    padding: 45px 35px;
+    border-radius: 24px;
+    max-width: 650px;
+    margin: 0 auto;
+    border: 1px solid var(--border-gold);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold-bright);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-group input, 
+  .form-group select, 
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(223, 183, 88, 0.2);
+    color: #fff;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+  }
+
+  .form-group input:focus, 
+  .form-group select:focus, 
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(223, 183, 88, 0.2);
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  /* Contact Grid */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .contact-card {
+    background: var(--bg-card);
+    padding: 25px 15px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--border-subtle);
+    transition: var(--transition);
+  }
+
+  .contact-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    background: var(--bg-card-hover);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+
+  .contact-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: var(--gold-bright);
+  }
+
+  .contact-card h4 {
+    color: #fff;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+  }
+
+  .contact-card a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    word-break: break-all;
+    transition: var(--transition);
+  }
+
+  .contact-card:hover a {
+    color: var(--gold-bright);
+  }
+
+  /* Footer */
+  footer {
+    background: #040807;
+    padding: 60px 20px 30px;
+    text-align: center;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .arabic-hadith {
+    font-size: 2rem;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+  }
+
+  .hadith {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+
+  /* Admin Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    overflow-y: auto;
+  }
+
+  .modal.active {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 50px 20px;
+  }
+
+  .modal-content {
+    background: #0f1a16;
+    padding: 35px;
+    border-radius: 20px;
+    max-width: 750px;
+    width: 100%;
+    border: 1px solid var(--gold);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(223, 183, 88, 0.2);
+    padding-bottom: 15px;
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .close-btn:hover {
+    color: #fff;
+  }
+
+  .tab-btns {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+  }
+
+  .tab-btn.active {
+    background: var(--gold);
+    color: #000;
+    border-color: var(--gold);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .enrollment-list {
+    max-height: 450px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .enrollment-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 3px solid var(--gold);
+    border: 1px solid rgba(223, 183, 88, 0.1);
+  }
+
+  [dir="rtl"] .enrollment-item {
+    border-left: 1px solid rgba(223, 183, 88, 0.1);
+    border-right: 3px solid var(--gold);
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img { height: 350px; }
+  }
+
+  @media (max-width: 768px) {
+    .nav a { display: none; }
+    .nav a.show-mobile { display: inline; }
+    .topbar { padding: 12px 20px; }
+    section { padding: 70px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Navigation -->
+<div class="topbar">
+  <a href="#" class="logo">
+    <div class="logo-badge"><i class="fa-solid fa-quran"></i></div>
+    <span class="brand-font" data-i18n="brand">Qari Osama Alwajidi</span>
+  </a>
+  <nav class="nav">
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#courses" data-i18n="nav_courses">Courses</a>
+    <a href="#quiz" data-i18n="nav_quiz">Quiz</a>
+    <a href="#lessons" data-i18n="nav_lessons">Lessons</a>
+    <a href="#enroll" class="show-mobile" data-i18n="nav_enroll">Enroll</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <div class="btn-group-nav">
+      <button class="admin-btn" onclick="openAdmin()" data-i18n="nav_admin"><i class="fa-solid fa-lock"></i> Admin</button>
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">العربية</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="notice-badge">
+      <i class="fa-solid fa-bell"></i>
+      <span data-i18n="notice">New Semester Registrations Open</span>
+    </div>
+    <h2 class="arabic-text" data-i18n="greeting">السلام عليكم ورحمة الله وبركاته</h2>
+    <h1 data-i18n="hero_title">ONLINE QURAN & ISLAMIC ACADEMY</h1>
+    <p data-i18n="hero_desc">Join personalized one-on-one and group online classes led by Qari Osama Alwajidi. Master Quran recitation, Tajweed, and Islamic fundamentals from Dubai to the world.</p>
+    <div class="hero-buttons">
+      <a href="#enroll" class="cta-btn" data-i18n="enroll_now"><i class="fa-solid fa-graduation-cap"></i> Enroll Now</a>
+      <a href="https://wa.me/971555617442" class="whatsapp-link" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp Direct</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="about_title_pre">Who is</span> <span data-i18n="about_title_name">Osama Alwajidi?</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-star-and-crescent"></i>
+      <div class="line"></div>
+    </div>
+  </div>
+  
+  <div class="about-grid">
+    <div class="about-img-wrapper">
+      <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=700" alt="Qari Reciting" class="about-img">
+    </div>
+    <div class="about-card">
+      <ul class="about-list">
+        <li><i class="fa-solid fa-book-quran"></i> <span data-i18n="about_1">Certified Qari & Quran Teacher</span></li>
+        <li><i class="fa-solid fa-award"></i> <span data-i18n="about_2">2+ Years Teaching Experience</span></li>
+        <li><i class="fa-solid fa-location-dot"></i> <span data-i18n="about_3">Based in Dubai, United Arab Emirates</span></li>
+        <li><i class="fa-solid fa-globe"></i> <span data-i18n="about_4">Active students across 10+ countries</span></li>
+        <li><i class="fa-solid fa-hand-holding-heart"></i> <span data-i18n="about_5">Online Ruqyah Shariah for patients</span></li>
+        <li><i class="fa-brands fa-instagram"></i> <span data-i18n="about_6">Instagram: @osamawjdi7</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Courses Section -->
+<section id="courses">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="courses_title">Academic</span> <span>Programs</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-kaaba"></i>
+      <div class="line"></div>
+    </div>
+    <p class="section-subtitle" data-i18n="courses_sub">Structured Islamic curriculum designed for students of all ages & levels</p>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-icon-box"><i class="fa-solid fa-book-open-reader"></i></div>
+      <h3 data-i18n="course1_title">Tajweed</h3>
+      <p data-i18n="course1_desc">Learn essential Tajweed rules systematically from articulation points to melodic recitation.</p>
+    </div>
+    <div class="course-card">
+      <div class="course-icon-box"><i class="fa-solid fa-microphone-lines"></i></div>
+      <h3 data-i18n="course2_title">Tashih Tilawah</h3>
+      <p data-i18n="course2_desc">Detailed correction of pronunciation and rhythm to achieve fluent and precise recitation.</p>
+    </div>
+    <div class="course-card">
+      <div class="course-icon-box"><i class="fa-solid fa-brain"></i></div>
+      <h3 data-i18n="course3_title">Hifz & Revision</h3>
+      <p data-i18n="course3_desc">Systematic memorization schedules paired with daily follow-up and retention drills.</p>
+    </div>
+    <div class="course-card">
+      <div class="course-icon-box"><i class="fa-solid fa-user-tie"></i></div>
+      <h3 data-i18n="course4_title">1-on-1 Sessions</h3>
+      <p data-i18n="course4_desc">Dedicated private coaching tailored to kids and adults according to personal learning speed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Teaching Method -->
+<section>
+  <div class="method-box">
+    <h3 data-i18n="method_name">Somali Method "SUBAC"</h3>
+    <p class="section-subtitle" style="margin-top:0;" data-i18n="method_desc">A time-tested, practical, and highly effective recitation drill technique</p>
+    <div class="method-features">
+      <div class="feature"><i class="fa-solid fa-calendar-check"></i> <span data-i18n="feat1">Examinations every 3 weeks</span></div>
+      <div class="feature"><i class="fa-solid fa-users"></i> <span data-i18n="feat2">Separate classes for brothers & sisters</span></div>
+      <div class="feature"><i class="fa-solid fa-heart"></i> <span data-i18n="feat3">Friendly & patient guidance</span></div>
+      <div class="feature"><i class="fa-solid fa-clock"></i> <span data-i18n="feat4">Customizable flexible timing</span></div>
+      <div class="feature"><i class="fa-solid fa-moon"></i> <span data-i18n="feat5">Day and night time slots</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Quiz -->
+<section id="quiz">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="quiz_title">Knowledge</span> <span>Assessment</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-circle-question"></i>
+      <div class="line"></div>
+    </div>
+    <p class="section-subtitle" data-i18n="quiz_sub">Challenge your understanding of basic Islamic principles</p>
+  </div>
+
+  <div class="quiz-wrapper">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgressBar"></div>
+    </div>
+    <div id="quizQuestion" class="quiz-question"></div>
+    <div id="quizOptions" class="quiz-options"></div>
+    <div class="quiz-controls">
+      <button class="cta-btn" onclick="nextQuestion()"><span data-i18n="next">Next Question</span> <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="cta-btn outline" onclick="resetQuiz()" data-i18n="reset">Reset</button>
+    </div>
+    <div class="quiz-score" id="quizScore"></div>
+  </div>
+</section>
+
+<!-- Lessons -->
+<section id="lessons">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="lessons_title">Lessons &</span> <span>Resources</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-bookmark"></i>
+      <div class="line"></div>
+    </div>
+    <p class="section-subtitle" data-i18n="lessons_sub">Notes, lectures, and study material published by the instructor</p>
+  </div>
+  <div class="lessons-grid" id="lessonsGrid"></div>
+</section>
+
+<!-- Enrollment Form -->
+<section id="enroll">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="enroll_title">Online</span> <span>Registration</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-pen-nib"></i>
+      <div class="line"></div>
+    </div>
+    <p class="section-subtitle">Take the first step toward mastering the recitation of the Holy Quran</p>
+  </div>
+
+  <div class="form-container">
+    <form id="enrollForm" onsubmit="submitEnrollment(event)">
+      <div class="form-group">
+        <label data-i18n="form_name">Full Name</label>
+        <input type="text" name="name" placeholder="e.g. Ahmad Ibrahim" required>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_email">Email Address</label>
+        <input type="email" name="email" placeholder="e.g. ahmad@example.com" required>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_phone">WhatsApp / Phone Number</label>
+        <input type="tel" name="phone" placeholder="e.g. +971 55 123 4567" required>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_course">Select Preferred Course</label>
+        <select name="course" required>
+          <option value="">-- Choose a Course --</option>
+          <option value="Tajweed">Tajweed Comprehensive</option>
+          <option value="Tashih Tilawah">Tashih Tilawah (Recitation Correction)</option>
+          <option value="Hifz & Revision">Hifz & Structured Revision</option>
+          <option value="One to One">One-to-One Private Classes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_age">Student Age</label>
+        <input type="number" name="age" min="5" max="99" placeholder="Enter age">
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_msg">Additional Notes / Preferred Time</label>
+        <textarea name="message" rows="3" placeholder="Tell us about your learning goals or schedule requirements..."></textarea>
+      </div>
+      <button type="submit" class="cta-btn" style="width:100%; justify-content:center;" data-i18n="form_submit">
+        <i class="fa-solid fa-paper-plane"></i> Submit Application
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Contact Channels -->
+<section id="contact">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="contact_title">Get In</span> <span>Touch</span></h2>
+    <div class="title-divider">
+      <div class="line"></div>
+      <i class="fa-solid fa-address-book"></i>
+      <div class="line"></div>
+    </div>
+  </div>
+
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+      <h4>WhatsApp</h4>
+      <a href="https://wa.me/971555617442">+971 55 561 7442</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+      <h4>Instagram</h4>
+      <a href="https://instagram.com/osamawjdi7" target="_blank">@osamawjdi7</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-tiktok"></i></div>
+      <h4>TikTok</h4>
+      <a href="https://tiktok.com/@osamawjdi7" target="_blank">@osamawjdi7</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-facebook"></i></div>
+      <h4>Facebook</h4>
+      <a href="https://facebook.com/osamawjdi7" target="_blank">osamawjdi7</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-youtube"></i></div>
+      <h4>YouTube</h4>
+      <a href="https://youtube.com/@osamawjdi7" target="_blank">osamawjdi7</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon"><i class="fa-brands fa-snapchat"></i></div>
+      <h4>Snapchat</h4>
+      <a href="https://snapchat.com/add/zaama74" target="_blank">zaama74</a>
+    </div>
+  </div>
+  <p style="text-align:center; margin-top:35px; color:var(--gold-bright); font-weight:600;"><i class="fa-solid fa-location-dot"></i> Dubai, United Arab Emirates</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="arabic-hadith arabic-text">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</div>
+  <div class="hadith" data-i18n="hadith">"Actions are judged by motives, so each man will have what he intended." — Sahih Bukhari</div>
+  <p style="color:var(--text-muted); font-size: 0.9rem;">&copy; 2026 Qari Osama Alwajidi. All rights reserved.</p>
+</footer>
+
+<!-- Admin Modal -->
+<div class="modal" id="adminModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="color:var(--gold-bright)" data-i18n="admin_title">Instructor Portal</h2>
+      <button class="close-btn" onclick="closeAdmin()">&times;</button>
+    </div>
+
+    <!-- Login -->
+    <div id="adminLogin">
+      <div class="form-group">
+        <label data-i18n="admin_pass">Authentication Key</label>
+        <input type="password" id="adminPass" placeholder="Enter admin password">
+        <small style="color:var(--text-muted); display:block; margin-top:6px;" data-i18n="admin_hint">Default key: admin123</small>
+      </div>
+      <button class="cta-btn" onclick="adminLogin()" data-i18n="login">Authorize</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="adminDashboard" style="display:none">
+      <div class="tab-btns">
+        <button class="tab-btn active" onclick="showTab('addLesson')" data-i18n="tab_add_lesson">Add Lesson</button>
+        <button class="tab-btn" onclick="showTab('addQuiz')" data-i18n="tab_add_quiz">Add Quiz</button>
+        <button class="tab-btn" onclick="showTab('enrollments')" data-i18n="tab_enrollments">Registrations</button>
+        <button class="tab-btn" onclick="showTab('manage')" data-i18n="tab_manage">Manage Content</button>
+      </div>
+
+      <!-- Add Lesson -->
+      <div class="tab-content active" id="tab-addLesson">
+        <div class="form-group">
+          <label data-i18n="lesson_title">Title</label>
+          <input type="text" id="lessonTitle">
+        </div>
+        <div class="form-group">
+          <label data-i18n="lesson_type">Category Type</label>
+          <select id="lessonType">
+            <option value="Tajweed Rule">Tajweed Rule</option>
+            <option value="Recitation Note">Recitation Note</option>
+            <option value="Daily Hadeeth">Daily Hadeeth</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lesson_content">Lesson Content</label>
+          <textarea id="lessonContent" rows="5"></textarea>
+        </div>
+        <button class="cta-btn" onclick="addLesson()" data-i18n="save">Publish Lesson</button>
+      </div>
+
+      <!-- Add Quiz -->
+      <div class="tab-content" id="tab-addQuiz">
+        <div class="form-group">
+          <label data-i18n="quiz_q">Question</label>
+          <input type="text" id="quizQ">
+        </div>
+        <div class="form-group">
+          <label data-i18n="quiz_a">Choice A</label>
+          <input type="text" id="quizA">
+        </div>
+        <div class="form-group">
+          <label data-i18n="quiz_b">Choice B</label>
+          <input type="text" id="quizB">
+        </div>
+        <div class="form-group">
+          <label data-i18n="quiz_correct">Correct Answer</label>
+          <select id="quizCorrect">
+            <option value="A">Choice A</option>
+            <option value="B">Choice B</option>
+          </select>
+        </div>
+        <button class="cta-btn" onclick="addQuiz()" data-i18n="save">Add to Quiz Pool</button>
+      </div>
+
+      <!-- Enrollments -->
+      <div class="tab-content" id="tab-enrollments">
+        <div class="enrollment-list" id="enrollmentList"></div>
+      </div>
+
+      <!-- Manage -->
+      <div class="tab-content" id="tab-manage">
+        <h3 style="color:var(--gold); margin-bottom:15px">Active Lessons</h3>
+        <div id="manageLessons"></div>
+        <h3 style="color:var(--gold); margin:25px 0 15px">Active Questions</h3>
+        <div id="manageQuiz"></div>
+        <button class="cta-btn outline" onclick="clearAll()" style="margin-top:25px; border-color:var(--danger); color:#fca5a5;">Clear All Data</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ TRANSLATIONS ============ */
+const translations = {
+  en: {
+    brand: "Qari Osama Alwajidi", nav_about: "About", nav_courses: "Courses",
+    nav_quiz: "Quiz", nav_lessons: "Lessons", nav_enroll: "Enroll", nav_contact: "Contact",
+    nav_admin: "Admin", notice: "New Semester Registrations Open", greeting: "Assalamu Aleykum Warahmatullah",
+    hero_title: "ONLINE QURAN & ISLAMIC ACADEMY",
+    hero_desc: "Join personalized one-on-one and group online classes led by Qari Osama Alwajidi. Master Quran recitation, Tajweed, and Islamic fundamentals from Dubai to the world.",
+    enroll_now: "Enroll Now",
+    about_title_pre: "Who is", about_title_name: "Osama Alwajidi?",
+    about_1: "Certified Qari & Quran Teacher", about_2: "2+ Years Teaching Experience",
+    about_3: "Based in Dubai, United Arab Emirates", about_4: "Active students across 10+ countries",
+    about_5: "Online Ruqyah Shariah for patients", about_6: "Instagram: @osamawjdi7",
+    courses_title: "Academic", courses_sub: "Structured Islamic curriculum designed for students of all ages & levels",
+    course1_title: "Tajweed", course1_desc: "Learn essential Tajweed rules systematically from articulation points to melodic recitation.",
+    course2_title: "Tashih Tilawah", course2_desc: "Detailed correction of pronunciation and rhythm to achieve fluent recitation.",
+    course3_title: "Hifz & Revision", course3_desc: "Systematic memorization schedules paired with daily follow-up and retention drills.",
+    course4_title: "1-on-1 Sessions", course4_desc: "Dedicated private coaching tailored to kids and adults according to personal pace.",
+    method_name: 'Somali Method "SUBAC"',
+    method_desc: "A time-tested, practical, and highly effective recitation drill technique",
+    feat1: "Examinations every 3 weeks", feat2: "Separate classes for brothers & sisters",
+    feat3: "Friendly & patient guidance", feat4: "Customizable flexible timing",
+    feat5: "Day and night time slots",
+    quiz_title: "Knowledge", quiz_sub: "Challenge your understanding of basic Islamic principles",
+    next: "Next Question", reset: "Reset",
+    lessons_title: "Lessons &", lessons_sub: "Notes, lectures, and study material published by the instructor",
+    enroll_title: "Online",
+    form_name: "Full Name", form_email: "Email Address", form_phone: "WhatsApp / Phone Number",
+    form_course: "Select Preferred Course", form_age: "Student Age", form_msg: "Additional Notes / Preferred Time",
+    form_submit: "Submit Application",
+    contact_title: "Get In",
+    hadith: '"Actions are judged by motives, so each man will have what he intended." — Sahih Bukhari',
+    admin_title: "Instructor Portal", admin_pass: "Authentication Key",
+    admin_hint: "Default key: admin123", login: "Authorize",
+    tab_add_lesson: "Add Lesson", tab_add_quiz: "Add Quiz",
+    tab_enrollments: "Registrations", tab_manage: "Manage Content",
+    lesson_title: "Title", lesson_type: "Category Type", lesson_content: "Lesson Content",
+    save: "Publish", quiz_q: "Question", quiz_a: "Choice A", quiz_b: "Choice B",
+    quiz_correct: "Correct Answer",
+    no_lessons: "No notes or lessons published yet.",
+    enrollment_success: "Your registration has been submitted successfully! We will reach out via WhatsApp soon.",
+    lesson_saved: "Lesson published successfully!", quiz_saved: "Quiz question added!",
+    wrong_pass: "Invalid security password.", select_answer: "Please choose an answer first.",
+    score: "Total Score", question: "Question"
+  },
+  ar: {
+    brand: "القارئ أسامة الواجدي", nav_about: "من نحن", nav_courses: "الدورات",
+    nav_quiz: "اختبار", nav_lessons: "الدروس", nav_enroll: "سجل الآن", nav_contact: "تواصل",
+    nav_admin: "الإدارة", notice: "باب التسجيل للفصل الجديد مفتوح الآن", greeting: "السلام عليكم ورحمة الله وبركاته",
+    hero_title: "أكاديمية تعليم القرآن والدراسات الإسلامية",
+    hero_desc: "انضم إلى دروس فردية وجماعية بإشراف القارئ أسامة الواجدي. تعلم أحكام التجويد وحفظ كتاب الله من دبي لجميع أنحاء العالم.",
+    enroll_now: "سجل الآن",
+    about_title_pre: "من هو", about_title_name: "أسامة الواجدي؟",
+    about_1: "قارئ ومعلم قرآن مجاز", about_2: "خبرة في التدريس لأكثر من سنتين",
+    about_3: "مقيم في دبي، الإمارات العربية المتحدة", about_4: "طلاب من أكثر من 10 دول حول العالم",
+    about_5: "رقية شرعية واستشارات عن بعد", about_6: "إنستغرام: @osamawjdi7",
+    courses_title: "البرامج", courses_sub: "منهج تعليمي منظم يناسب جميع الأعمار والمستويات",
+    course1_title: "أحكام التجويد", course1_desc: "شرح أحكام التجويد من مخارج الحروف إلى الإتقان العملي.",
+    course2_title: "تصحيح التلاوة", course2_desc: "تصحيح الأخطاء اللغوية والتجويدية وضبط التلاوة بطلاقة.",
+    course3_title: "الحفظ والمراجعة", course3_desc: "خطة مخصصة للحفظ الجديد والمراجعة والتثبيت المستمر.",
+    course4_title: "دروس فردية", course4_desc: "حصص فردية تركز على المستوى والسرعة الخاصة بالطالب.",
+    method_name: 'طريقة السبع الصومالية "SUBAC"',
+    method_desc: "طريقة أصيلة وعملية لتثبيت الحفظ وضبط التلاوة",
+    feat1: "اختبارات دورية كل 3 أسابيع", feat2: "فصول منفصلة للإخوة والأخوات",
+    feat3: "أسلوب تعليمي ودود وصبور", feat4: "أوقات مرنة تناسب جدولك",
+    feat5: "فترات صباحية ومسائية",
+    quiz_title: "اختبر", quiz_sub: "اختبر معلوماتك في العلوم الإسلامية الأساسية",
+    next: "السؤال التالي", reset: "إعادة الاختبار",
+    lessons_title: "الدروس والمذكرات", lessons_sub: "شروحات وملاحظات من المعلم",
+    enroll_title: "التسجيل",
+    form_name: "الاسم الكامل", form_email: "البريد الإلكتروني", form_phone: "رقم الواتساب / الهاتف",
+    form_course: "اختر الدورة المطلوبة", form_age: "عمر الطالب", form_msg: "ملاحظات إضافية / الوقت المناسب",
+    form_submit: "إرسال طلب التسجيل",
+    contact_title: "تواصل",
+    hadith: '"إنما الأعمال بالنيات وإنما لكل امرئ ما نوى" — صحيح البخاري',
+    admin_title: "لوحة تحكم المعلم", admin_pass: "رمز الدخول",
+    admin_hint: "الرمز الافتراضي: admin123", login: "دخول",
+    tab_add_lesson: "إضافة درس", tab_add_quiz: "إضافة اختبار",
+    tab_enrollments: "قائمة التسجيلات", tab_manage: "إدارة المحتوى",
+    lesson_title: "العنوان", lesson_type: "التصنيف", lesson_content: "محتوى الدرس",
+    save: "نشر", quiz_q: "السؤال", quiz_a: "الخيار أ", quiz_b: "الخيار ب",
+    quiz_correct: "الإجابة الصحيحة",
+    no_lessons: "لا توجد دروس أو ملاحظات منشورة حتى الآن.",
+    enrollment_success: "تم إرسال طلبك بنجاح! سنتواصل معك عبر الواتساب قريباً.",
+    lesson_saved: "تم نشر الدرس بنجاح!", quiz_saved: "تمت إضافة السؤال بنجاح!",
+    wrong_pass: "رمز المرور غير صحيح", select_answer: "يرجى اختيار إجابة أولاً",
+    score: "النتيجة النهائية", question: "السؤال"
+  }
+};
+
+let currentLang = localStorage.getItem('lang') || 'en';
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[currentLang][key]) el.textContent = translations[currentLang][key];
+  });
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = currentLang === 'en' ? 'العربية' : 'English';
+  loadLessons();
+  loadQuiz();
+}
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  localStorage.setItem('lang', currentLang);
+  applyTranslations();
+}
+
+/* ============ QUIZ SYSTEM ============ */
+const defaultQuiz = [
+  { q: "How many pillars of Islam are there?", a: "Five Pillars", b: "Six Pillars", correct: "A" },
+  { q: "What is the opening Surah of the Holy Quran?", a: "Surah Al-Fatiha", b: "Surah Al-Baqarah", correct: "A" },
+  { q: "In which blessed month was the Quran first revealed?", a: "Rajab", b: "Ramadan", correct: "B" },
+  { q: "How many daily obligatory prayers (Salah) are prescribed?", a: "3 Prayers", b: "5 Prayers", correct: "B" },
+  { q: "Who is the very first prophet created by Allah?", a: "Prophet Muhammad ﷺ", b: "Prophet Adam (AS)", correct: "B" }
+];
+
+let quizData = JSON.parse(localStorage.getItem('quiz')) || defaultQuiz;
+let currentQ = 0, score = 0, answered = false;
+
+function loadQuiz() {
+  if (quizData.length === 0) quizData = defaultQuiz;
+  showQuestion();
+}
+
+function showQuestion() {
+  const progressFill = document.getElementById('quizProgressBar');
+  if (currentQ >= quizData.length) {
+    progressFill.style.width = '100%';
+    document.getElementById('quizQuestion').innerHTML = `<i class="fa-solid fa-trophy" style="color:var(--gold); margin-right:10px;"></i> ${translations[currentLang].score}: ${score} / ${quizData.length}`;
+    document.getElementById('quizOptions').innerHTML = '';
+    document.getElementById('quizScore').textContent = score >= 3 ? "Excellent work! Keep learning." : "Good effort! Review and try again.";
+    return;
+  }
+  answered = false;
+  const q = quizData[currentQ];
+  progressFill.style.width = `${((currentQ) / quizData.length) * 100}%`;
+  document.getElementById('quizQuestion').textContent = `${translations[currentLang].question} ${currentQ + 1} of ${quizData.length}: ${q.q}`;
+  document.getElementById('quizOptions').innerHTML = `
+    <div class="quiz-option" onclick="selectAnswer('A', this)">
+      <div class="letter">A</div><div>${q.a}</div>
+    </div>
+    <div class="quiz-option" onclick="selectAnswer('B', this)">
+      <div class="letter">B</div><div>${q.b}</div>
+    </div>
+  `;
+  document.getElementById('quizScore').textContent = `${translations[currentLang].score}: ${score} / ${currentQ}`;
+}
+
+function selectAnswer(ans, el) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[currentQ];
+  const options = document.querySelectorAll('.quiz-option');
+  if (ans === q.correct) {
+    el.classList.add('correct');
+    score++;
+  } else {
+    el.classList.add('wrong');
+    options.forEach(o => {
+      const letter = o.querySelector('.letter').textContent;
+      if (letter === q.correct) o.classList.add('correct');
+    });
+  }
+  document.getElementById('quizScore').textContent = `${translations[currentLang].score}: ${score} / ${currentQ + 1}`;
+}
+
+function nextQuestion() {
+  if (!answered && currentQ < quizData.length) {
+    alert(translations[currentLang].select_answer);
+    return;
+  }
+  currentQ++;
+  showQuestion();
+}
+
+function resetQuiz() {
+  currentQ = 0;
+  score = 0;
+  showQuestion();
+}
+
+/* ============ LESSONS ============ */
+let lessons = JSON.parse(localStorage.getItem('lessons')) || [
+  { title: "Makharij Al-Huroof (Articulation Points)", type: "Tajweed Rule", content: "Understanding the precise throat and tongue points required to pronounce letters like 'Qaf', 'Ayn', and 'Dhad'." },
+  { title: "Virtues of Surah Al-Kahf", type: "Recitation Note", content: "Reciting Surah Al-Kahf on Fridays acts as an illuminating light between two Fridays." }
+];
+
+function loadLessons() {
+  const grid = document.getElementById('lessonsGrid');
+  if (lessons.length === 0) {
+    grid.innerHTML = `<p style="text-align:center; color:var(--text-muted); grid-column:1/-1">${translations[currentLang].no_lessons}</p>`;
+    return;
+  }
+  grid.innerHTML = lessons.map(l => `
+    <div class="lesson-card">
+      <span class="tag">${l.type}</span>
+      <h4>${l.title}</h4>
+      <p>${l.content}</p>
+    </div>
+  `).join('');
+}
+
+/* ============ ENROLLMENT ============ */
+function submitEnrollment(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    name: form.name.value, email: form.email.value,
+    phone: form.phone.value, course: form.course.value,
+    age: form.age.value, message: form.message.value,
+    date: new Date().toLocaleDateString()
+  };
+  const enrollments = JSON.parse(localStorage.getItem('enrollments')) || [];
+  enrollments.push(data);
+  localStorage.setItem('enrollments', JSON.stringify(enrollments));
+  alert(translations[currentLang].enrollment_success);
+  form.reset();
+}
+
+/* ============ ADMIN SYSTEM ============ */
+function openAdmin() { document.getElementById('adminModal').classList.add('active'); }
+function closeAdmin() { document.getElementById('adminModal').classList.remove('active'); }
+
+function adminLogin() {
+  const pass = document.getElementById('adminPass').value;
+  if (pass === 'admin123') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminDashboard').style.display = 'block';
+    loadEnrollments(); 
+    loadManage();
+  } else {
+    alert(translations[currentLang].wrong_pass);
+  }
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'enrollments') loadEnrollments();
+  if (tab === 'manage') loadManage();
+}
+
+function addLesson() {
+  const title = document.getElementById('lessonTitle').value;
+  const type = document.getElementById('lessonType').value;
+  const content = document.getElementById('lessonContent').value;
+  if (!title || !content) { alert('Please fill in all fields'); return; }
+  lessons.push({ title, type, content });
+  localStorage.setItem('lessons', JSON.stringify(lessons));
+  document.getElementById('lessonTitle').value = '';
+  document.getElementById('lessonContent').value = '';
+  alert(translations[currentLang].lesson_saved);
+  loadLessons();
+}
+
+function addQuiz() {
+  const q = document.getElementById('quizQ').value;
+  const a = document.getElementById('quizA').value;
+  const b = document.getElementById('quizB').value;
+  const correct = document.getElementById('quizCorrect').value;
+  if (!q || !a || !b) { alert('Please fill in all fields'); return; }
+  quizData.push({ q, a, b, correct });
+  localStorage.setItem('quiz', JSON.stringify(quizData));
+  document.getElementById('quizQ').value = '';
+  document.getElementById('quizA').value = '';
+  document.getElementById('quizB').value = '';
+  alert(translations[currentLang].quiz_saved);
+  loadQuiz();
+}
+
+function loadEnrollments() {
+  const enrollments = JSON.parse(localStorage.getItem('enrollments')) || [];
+  const list = document.getElementById('enrollmentList');
+  if (enrollments.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-muted)">No student applications received yet.</p>';
+    return;
+  }
+  list.innerHTML = enrollments.map(e => `
+    <div class="enrollment-item">
+      <strong style="color:var(--gold-bright); font-size:1.1rem;">${e.name}</strong> &mdash; <span style="color:#fff;">${e.course}</span><br>
+      <span style="color:var(--text-secondary); font-size:0.9rem;">📧 ${e.email} | 📱 ${e.phone}</span><br>
+      <span style="color:var(--text-muted); font-size:0.85rem;">Age: ${e.age || 'N/A'} | Date: ${e.date}</span>
+      ${e.message ? `<div style="margin-top:6px; color:#ddd; font-style:italic;">"${e.message}"</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function loadManage() {
+  document.getElementById('manageLessons').innerHTML = lessons.map((l, i) => `
+    <div class="enrollment-item" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="color:var(--gold-bright);">${l.title}</strong> [${l.type}]<br>
+        <small style="color:var(--text-secondary);">${l.content.substring(0, 50)}...</small>
+      </div>
+      <button onclick="deleteLesson(${i})" style="background:var(--danger); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Delete</button>
+    </div>
+  `).join('') || '<p style="color:var(--text-muted)">No lessons recorded.</p>';
+
+  document.getElementById('manageQuiz').innerHTML = quizData.map((q, i) => `
+    <div class="enrollment-item" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="color:var(--gold-bright);">${q.q}</strong><br>
+        <small style="color:var(--text-secondary);">A: ${q.a} | B: ${q.b} | Ans: ${q.correct}</small>
+      </div>
+      <button onclick="deleteQuiz(${i})" style="background:var(--danger); color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Delete</button>
+    </div>
+  `).join('');
+}
+
+function deleteLesson(i) {
+  lessons.splice(i, 1);
+  localStorage.setItem('lessons', JSON.stringify(lessons));
+  loadLessons(); loadManage();
+}
+
+function deleteQuiz(i) {
+  quizData.splice(i, 1);
+  localStorage.setItem('quiz', JSON.stringify(quizData));
+  loadQuiz(); loadManage();
+}
+
+function clearAll() {
+  if (confirm('Are you sure you want to reset all website data?')) {
+    localStorage.clear();
+    lessons = [];
+    quizData = [...defaultQuiz];
+    loadLessons(); loadQuiz(); loadManage();
+  }
+}
+
+// Initialize Application
+applyTranslations();
+</script>
+</body>
+</html>
